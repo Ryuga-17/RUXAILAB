@@ -23,15 +23,24 @@
           <v-chip
             v-for="session in sessions"
             :key="session.sessionId"
-            :color="session.sessionId === selectedSessionId ? 'primary' : undefined"
-            :variant="session.sessionId === selectedSessionId ? 'flat' : 'outlined'"
+            :color="
+              session.sessionId === selectedSessionId ? 'primary' : undefined
+            "
+            :variant="
+              session.sessionId === selectedSessionId ? 'flat' : 'outlined'
+            "
             size="large"
             class="text-none flex-shrink-0"
             @click="selectedSessionId = session.sessionId"
           >
             <v-icon start size="16">mdi-calendar-clock-outline</v-icon>
             {{ formatDate(session.startedAt) }}
-            <v-chip size="x-small" variant="flat" color="grey-lighten-2" class="ml-2">
+            <v-chip
+              size="x-small"
+              variant="flat"
+              color="grey-lighten-2"
+              class="ml-2"
+            >
               {{ participantCount(session) }}
             </v-chip>
           </v-chip>
@@ -86,7 +95,9 @@
           <v-row>
             <v-col cols="12">
               <v-card variant="outlined" rounded="lg" class="h-100">
-                <v-card-title>{{ $t('focusGroup.analytics.keywordsTitle') }}</v-card-title>
+                <v-card-title>{{
+                  $t('focusGroup.analytics.keywordsTitle')
+                }}</v-card-title>
                 <v-card-subtitle class="analytics-card-subtitle">
                   {{ $t('focusGroup.analytics.keywordsHint') }}
                 </v-card-subtitle>
@@ -98,7 +109,9 @@
 
             <v-col cols="12">
               <v-card variant="outlined" rounded="lg">
-                <v-card-title>{{ $t('focusGroup.analytics.summariesTitle') }}</v-card-title>
+                <v-card-title>{{
+                  $t('focusGroup.analytics.summariesTitle')
+                }}</v-card-title>
                 <v-card-subtitle class="analytics-card-subtitle">
                   {{ $t('focusGroup.analytics.summariesHint') }}
                 </v-card-subtitle>
@@ -114,10 +127,15 @@
                       :class="{ 'analytics-summary--separated': index > 0 }"
                     >
                       <h3 class="text-subtitle-1 font-weight-medium mb-2">
-                        {{ topic.title || $t('focusGroup.modules.untitledTopic') }}
+                        {{
+                          topic.title || $t('focusGroup.modules.untitledTopic')
+                        }}
                       </h3>
                       <p class="text-body-2 mb-0">
-                        {{ perTopicAnalysis[topic.id]?.summary || $t('focusGroup.analytics.summaryUnavailable') }}
+                        {{
+                          perTopicAnalysis[topic.id]?.summary ||
+                          $t('focusGroup.analytics.summaryUnavailable')
+                        }}
                       </p>
                     </section>
                   </div>
@@ -127,7 +145,9 @@
 
             <v-col cols="12" md="5">
               <v-card variant="outlined" rounded="lg" class="h-100">
-                <v-card-title>{{ $t('focusGroup.analytics.topicParticipationTitle') }}</v-card-title>
+                <v-card-title>{{
+                  $t('focusGroup.analytics.topicParticipationTitle')
+                }}</v-card-title>
                 <v-card-subtitle class="analytics-card-subtitle">
                   {{ $t('focusGroup.analytics.topicParticipationHint') }}
                 </v-card-subtitle>
@@ -143,7 +163,9 @@
 
             <v-col cols="12" md="7">
               <v-card variant="outlined" rounded="lg" class="h-100">
-                <v-card-title>{{ $t('focusGroup.analytics.engagementTitle') }}</v-card-title>
+                <v-card-title>{{
+                  $t('focusGroup.analytics.engagementTitle')
+                }}</v-card-title>
                 <v-card-subtitle class="analytics-card-subtitle">
                   {{ $t('focusGroup.analytics.engagementHint') }}
                 </v-card-subtitle>
@@ -155,7 +177,9 @@
 
             <v-col cols="12">
               <v-card variant="outlined" rounded="lg">
-                <v-card-title>{{ $t('focusGroup.analytics.stanceTitle') }}</v-card-title>
+                <v-card-title>{{
+                  $t('focusGroup.analytics.stanceTitle')
+                }}</v-card-title>
                 <v-card-subtitle class="analytics-card-subtitle">
                   {{ $t('focusGroup.analytics.stanceHint') }}
                 </v-card-subtitle>
@@ -163,7 +187,10 @@
                   <p v-if="!hasAnalysis" class="text-medium-emphasis mb-0">
                     {{ $t('focusGroup.analytics.noAnalysisYet') }}
                   </p>
-                  <p v-else-if="!hasStanceFindings" class="text-medium-emphasis mb-0">
+                  <p
+                    v-else-if="!hasStanceFindings"
+                    class="text-medium-emphasis mb-0"
+                  >
                     {{ $t('focusGroup.analytics.noStanceFindings') }}
                   </p>
                   <div v-else>
@@ -174,40 +201,64 @@
                       :class="{ 'analytics-summary--separated': index > 0 }"
                     >
                       <h3 class="text-subtitle-1 font-weight-medium mb-3">
-                        {{ topic.title || $t('focusGroup.modules.untitledTopic') }}
+                        {{
+                          topic.title || $t('focusGroup.modules.untitledTopic')
+                        }}
                       </h3>
                       <div
-                        v-for="finding in perTopicAnalysis[topic.id]?.consensus?.sharedOpinions ?? []"
+                        v-for="finding in perTopicAnalysis[topic.id]?.consensus
+                          ?.sharedOpinions ?? []"
                         :key="`shared-${finding.aspect}-${finding.stance}`"
                         class="mb-3"
                       >
                         <div class="text-body-2 font-weight-medium mb-1">
-                          {{ $t('focusGroup.analytics.sharedView', { aspect: finding.aspect, stance: $t(`focusGroup.analytics.stance.${finding.stance}`) }) }}
+                          {{
+                            $t('focusGroup.analytics.sharedView', {
+                              aspect: finding.aspect,
+                              stance: $t(
+                                `focusGroup.analytics.stance.${finding.stance}`,
+                              ),
+                            })
+                          }}
                         </div>
                         <blockquote
                           v-for="item in finding.evidence"
                           :key="`shared-${finding.aspect}-${item.participantId}`"
                           class="stance-evidence text-body-2 mb-1"
                         >
-                          <span class="font-weight-medium">{{ participantName(item.participantId) }}:</span>
+                          <span class="font-weight-medium"
+                            >{{ participantName(item.participantId) }}:</span
+                          >
                           {{ quotedText(item.quote) }}
                         </blockquote>
                       </div>
                       <div
-                        v-for="finding in perTopicAnalysis[topic.id]?.consensus?.divergencePoints ?? []"
+                        v-for="finding in perTopicAnalysis[topic.id]?.consensus
+                          ?.divergencePoints ?? []"
                         :key="`divergence-${finding.aspect}`"
                         class="mb-3"
                       >
                         <div class="text-body-2 font-weight-medium mb-1">
-                          {{ $t('focusGroup.analytics.divergingViews', { aspect: finding.aspect }) }}
+                          {{
+                            $t('focusGroup.analytics.divergingViews', {
+                              aspect: finding.aspect,
+                            })
+                          }}
                         </div>
-                        <template v-for="stance in ['positive', 'negative']" :key="stance">
+                        <template
+                          v-for="stance in ['positive', 'negative']"
+                          :key="stance"
+                        >
                           <blockquote
                             v-for="item in finding.positions?.[stance] ?? []"
                             :key="`${finding.aspect}-${stance}-${item.participantId}`"
                             class="stance-evidence text-body-2 mb-1"
                           >
-                            <span class="font-weight-medium">{{ participantName(item.participantId) }} ({{ $t(`focusGroup.analytics.stance.${stance}`) }}):</span>
+                            <span class="font-weight-medium"
+                              >{{ participantName(item.participantId) }} ({{
+                                $t(`focusGroup.analytics.stance.${stance}`)
+                              }}):</span
+                            >
                             {{ quotedText(item.quote) }}
                           </blockquote>
                         </template>
@@ -220,7 +271,29 @@
 
             <v-col cols="12">
               <v-card variant="outlined" rounded="lg">
-                <v-card-title>{{ $t('focusGroup.analytics.deepAnalysisTitle') }}</v-card-title>
+                <v-card-title>{{
+                  $t('focusGroup.analytics.sentimentTitle')
+                }}</v-card-title>
+                <v-card-subtitle class="analytics-card-subtitle">
+                  {{ $t('focusGroup.analytics.sentimentHint') }}
+                </v-card-subtitle>
+                <v-card-text>
+                  <SentimentTimeline
+                    :sentiment-timeline="sentimentTimeline"
+                    :has-audio-recordings="hasAudioRecordings"
+                    :loading="sentimentLoading"
+                    :error="sentimentError"
+                    @run="onRunSentimentAnalysis"
+                  />
+                </v-card-text>
+              </v-card>
+            </v-col>
+
+            <v-col cols="12">
+              <v-card variant="outlined" rounded="lg">
+                <v-card-title>{{
+                  $t('focusGroup.analytics.deepAnalysisTitle')
+                }}</v-card-title>
                 <v-card-subtitle class="analytics-card-subtitle">
                   {{ $t('focusGroup.analytics.deepAnalysisHint') }}
                 </v-card-subtitle>
@@ -280,9 +353,11 @@ import PageWrapper from '@/shared/views/template/PageWrapper.vue'
 import ThemeCloud from '@/ux/FocusGroup/components/analytics/ThemeCloud.vue'
 import ChatCoverage from '@/ux/FocusGroup/components/analytics/ChatCoverage.vue'
 import ParticipantEngagement from '@/ux/FocusGroup/components/analytics/ParticipantEngagement.vue'
+import SentimentTimeline from '@/ux/FocusGroup/components/analytics/SentimentTimeline.vue'
 import { rankKeywordCloud } from '@/ux/FocusGroup/utils/keywordRanking'
 import { sortSessionsByStartedAt } from '@/ux/FocusGroup/utils/sessionSummary'
 import { computeParticipation } from '@/ux/FocusGroup/utils/participation'
+import { hasSessionAudioRecordings } from '@/ux/FocusGroup/utils/sentimentTimeline'
 
 const store = useStore()
 const route = useRoute()
@@ -297,7 +372,8 @@ const selectedSessionId = ref(null)
 
 const sessions = computed(() => sortSessionsByStartedAt(rawSessions.value))
 const selectedSession = computed(
-  () => sessions.value.find((s) => s.sessionId === selectedSessionId.value) ?? null,
+  () =>
+    sessions.value.find((s) => s.sessionId === selectedSessionId.value) ?? null,
 )
 const topics = computed(() =>
   Array.isArray(test.value?.discussionGuide) ? test.value.discussionGuide : [],
@@ -308,7 +384,9 @@ const isParticipant = (person) => {
     return Number(person.accessLevel) === 1
   }
   return ['participant', 'participante'].includes(
-    String(person?.role ?? '').trim().toLowerCase(),
+    String(person?.role ?? '')
+      .trim()
+      .toLowerCase(),
   )
 }
 const participantRoster = (session) =>
@@ -316,70 +394,105 @@ const participantRoster = (session) =>
     isParticipant(person),
   )
 const participantCount = (session) => participantRoster(session).length
-const formatDate = (timestamp) => (timestamp ? new Date(timestamp).toLocaleString() : '')
+const formatDate = (timestamp) =>
+  timestamp ? new Date(timestamp).toLocaleString() : ''
 
-const perTopicAnalysis = computed(() => selectedSession.value?.analysis?.perTopic ?? {})
-const hasAnalysis = computed(() => Object.keys(perTopicAnalysis.value).length > 0)
+const perTopicAnalysis = computed(
+  () => selectedSession.value?.analysis?.perTopic ?? {},
+)
+const hasAnalysis = computed(
+  () => Object.keys(perTopicAnalysis.value).length > 0,
+)
 
 const participantsForSession = computed(() =>
   participantRoster(selectedSession.value).map(([id, p]) => ({
-      id,
-      name: p?.name || t('focusGroup.session.anonymous'),
-    })),
+    id,
+    name: p?.name || t('focusGroup.session.anonymous'),
+  })),
 )
 const participantName = (participantId) =>
-  participantsForSession.value.find(({ id }) => id === participantId)?.name
-  || t('focusGroup.session.anonymous')
+  participantsForSession.value.find(({ id }) => id === participantId)?.name ||
+  t('focusGroup.session.anonymous')
 const quotedText = (text) => `“${text}”`
 const participantMessages = computed(() => {
-  const participantIds = new Set(participantsForSession.value.map(({ id }) => id))
+  const participantIds = new Set(
+    participantsForSession.value.map(({ id }) => id),
+  )
   return Object.fromEntries(
-    Object.entries(selectedSession.value?.messages ?? {}).map(([topicId, messages]) => [
-      topicId,
-      Object.fromEntries(
-        Object.entries(messages ?? {}).filter(([, message]) =>
-          participantIds.has(message?.userId),
+    Object.entries(selectedSession.value?.messages ?? {}).map(
+      ([topicId, messages]) => [
+        topicId,
+        Object.fromEntries(
+          Object.entries(messages ?? {}).filter(([, message]) =>
+            participantIds.has(message?.userId),
+          ),
         ),
-      ),
-    ]),
+      ],
+    ),
   )
 })
 
-const keywordCloudEntries = computed(() => rankKeywordCloud(perTopicAnalysis.value))
+const keywordCloudEntries = computed(() =>
+  rankKeywordCloud(perTopicAnalysis.value),
+)
 
 const topicParticipationMatrix = computed(() => {
   const matrix = {}
   const participantIds = participantsForSession.value.map(({ id }) => id)
   topics.value.forEach(({ id: topicId }) => {
-    const counts = Object.fromEntries(participantIds.map((participantId) => [participantId, 0]))
-    Object.values(participantMessages.value[topicId] ?? {}).forEach((message) => {
-      if (message?.text?.trim() && message.userId in counts) counts[message.userId] += 1
-    })
+    const counts = Object.fromEntries(
+      participantIds.map((participantId) => [participantId, 0]),
+    )
+    Object.values(participantMessages.value[topicId] ?? {}).forEach(
+      (message) => {
+        if (message?.text?.trim() && message.userId in counts)
+          counts[message.userId] += 1
+      },
+    )
     matrix[topicId] = counts
   })
   return matrix
 })
 
-const topicCoverage = computed(() => Object.fromEntries(
-  topics.value.map(({ id: topicId }) => {
-    const counts = topicParticipationMatrix.value[topicId] ?? {}
-    const responded = participantsForSession.value.filter(({ id }) => counts[id] > 0)
-    return [topicId, {
-      responded,
-      missing: participantsForSession.value.filter(({ id }) => counts[id] === 0),
-    }]
-  }),
-))
+const topicCoverage = computed(() =>
+  Object.fromEntries(
+    topics.value.map(({ id: topicId }) => {
+      const counts = topicParticipationMatrix.value[topicId] ?? {}
+      const responded = participantsForSession.value.filter(
+        ({ id }) => counts[id] > 0,
+      )
+      return [
+        topicId,
+        {
+          responded,
+          missing: participantsForSession.value.filter(
+            ({ id }) => counts[id] === 0,
+          ),
+        },
+      ]
+    }),
+  ),
+)
 
-const topicsWithStanceFindings = computed(() => topics.value.filter((topic) => {
-  const consensus = perTopicAnalysis.value[topic.id]?.consensus
-  return consensus?.sharedOpinions?.length || consensus?.divergencePoints?.length
-}))
-const hasStanceFindings = computed(() => topicsWithStanceFindings.value.length > 0)
+const topicsWithStanceFindings = computed(() =>
+  topics.value.filter((topic) => {
+    const consensus = perTopicAnalysis.value[topic.id]?.consensus
+    return (
+      consensus?.sharedOpinions?.length || consensus?.divergencePoints?.length
+    )
+  }),
+)
+const hasStanceFindings = computed(
+  () => topicsWithStanceFindings.value.length > 0,
+)
 
 const engagementEntries = computed(() => {
-  const percentages = computeParticipation({ messages: participantMessages.value })
-  const participantIds = new Set(participantsForSession.value.map(({ id }) => id))
+  const percentages = computeParticipation({
+    messages: participantMessages.value,
+  })
+  const participantIds = new Set(
+    participantsForSession.value.map(({ id }) => id),
+  )
   const participants = selectedSession.value?.participants ?? {}
   const messageCounts = {}
   Object.values(participantMessages.value).forEach((byId) => {
@@ -429,14 +542,69 @@ const onRunAnalysis = async () => {
 const deepAnalysisResult = ref('')
 const deepAnalysisModel = ref('')
 const deepAnalysisLoading = ref(false)
-const savedDeepAnalysis = computed(() => selectedSession.value?.analysis?.deepAnalysis ?? null)
+const sentimentLoading = ref(false)
+const sentimentError = ref(null)
+const savedDeepAnalysis = computed(
+  () => selectedSession.value?.analysis?.deepAnalysis ?? null,
+)
+const sentimentTimeline = computed(
+  () => selectedSession.value?.analysis?.sentimentTimeline ?? null,
+)
+const hasAudioRecordings = computed(() =>
+  hasSessionAudioRecordings(selectedSession.value),
+)
 watch(selectedSessionId, () => {
   deepAnalysisResult.value = ''
   deepAnalysisModel.value = ''
+  sentimentError.value = null
 })
-const canGenerateDeepAnalysis = computed(
-  () => hasAnalysis.value,
-)
+
+const formatSentimentError = (err) => {
+  const code = String(err?.code ?? '').toLowerCase()
+  const message = String(err?.message ?? '')
+  if (
+    code.includes('failed-precondition') ||
+    message.includes('TRANSCRIPTION_SENTIMENT_API_BASE_URL')
+  ) {
+    return t('focusGroup.analytics.sentimentApiUnconfigured')
+  }
+  if (code.includes('deadline-exceeded')) {
+    return t('focusGroup.analytics.sentimentTimeoutError')
+  }
+  return t('focusGroup.analytics.sentimentError')
+}
+
+const onRunSentimentAnalysis = async () => {
+  const requestedSessionId = selectedSession.value?.sessionId
+  if (!requestedSessionId) return
+  sentimentLoading.value = true
+  sentimentError.value = null
+  try {
+    const result = await store.dispatch('runFocusGroupSentiment', {
+      studyId: test.value?.id,
+      answersDocId: test.value?.answersDocId,
+      sessionId: requestedSessionId,
+    })
+    if (!result) return
+    rawSessions.value = {
+      ...rawSessions.value,
+      [requestedSessionId]: {
+        ...rawSessions.value[requestedSessionId],
+        analysis: {
+          ...rawSessions.value[requestedSessionId]?.analysis,
+          sentimentTimeline: result,
+        },
+      },
+    }
+  } catch (err) {
+    if (selectedSession.value?.sessionId === requestedSessionId) {
+      sentimentError.value = formatSentimentError(err)
+    }
+  } finally {
+    sentimentLoading.value = false
+  }
+}
+const canGenerateDeepAnalysis = computed(() => hasAnalysis.value)
 
 const onGenerateDeepAnalysis = async () => {
   const requestedSessionId = selectedSession.value?.sessionId
@@ -524,7 +692,11 @@ const onDownloadReport = () => {
           `No chat response: ${(topicCoverage.value[topic.id]?.missing ?? []).map(({ name }) => name).join(', ') || 'None'}`,
       ]),
     styles: { fontSize: 8, cellPadding: 5, overflow: 'linebreak' },
-    columnStyles: { 0: { cellWidth: 78 }, 1: { cellWidth: 170 }, 2: { cellWidth: 115 } },
+    columnStyles: {
+      0: { cellWidth: 78 },
+      1: { cellWidth: 170 },
+      2: { cellWidth: 115 },
+    },
     margin: { left: M, right: M },
   })
   y = doc.lastAutoTable.finalY + 16
@@ -535,23 +707,32 @@ const onDownloadReport = () => {
     const shared = (consensus?.sharedOpinions ?? []).map((finding) => [
       topicName,
       `Possible shared ${finding.stance} view: ${finding.aspect}`,
-      finding.evidence.map((item) => `${participantName(item.participantId)}: “${item.quote}”`).join('\n'),
+      finding.evidence
+        .map(
+          (item) => `${participantName(item.participantId)}: “${item.quote}”`,
+        )
+        .join('\n'),
     ])
     const divergent = (consensus?.divergencePoints ?? []).map((finding) => [
       topicName,
       `Possible contrasting views: ${finding.aspect}`,
-      ['positive', 'negative'].flatMap((stance) =>
-        (finding.positions?.[stance] ?? []).map((item) =>
-          `${participantName(item.participantId)} (${stance}): “${item.quote}”`,
-        ),
-      ).join('\n'),
+      ['positive', 'negative']
+        .flatMap((stance) =>
+          (finding.positions?.[stance] ?? []).map(
+            (item) =>
+              `${participantName(item.participantId)} (${stance}): “${item.quote}”`,
+          ),
+        )
+        .join('\n'),
     ])
     return [...shared, ...divergent]
   })
   if (stanceRows.length) {
     autoTable(doc, {
       startY: y,
-      head: [['Topic', 'Possible stance finding', 'Supporting participant quotes']],
+      head: [
+        ['Topic', 'Possible stance finding', 'Supporting participant quotes'],
+      ],
       body: stanceRows,
       styles: { fontSize: 8, cellPadding: 5, overflow: 'linebreak' },
       columnStyles: { 0: { cellWidth: 90 }, 1: { cellWidth: 145 } },
@@ -605,7 +786,9 @@ onMounted(async () => {
       test.value?.answersDocId,
     )
     rawSessions.value = answer.sessions
-    themes.value = (answer.themes ?? []).filter((theme) => theme.source !== 'nlp')
+    themes.value = (answer.themes ?? []).filter(
+      (theme) => theme.source !== 'nlp',
+    )
     const first = sortSessionsByStartedAt(rawSessions.value)[0]
     selectedSessionId.value = first?.sessionId ?? null
   } finally {

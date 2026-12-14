@@ -62,13 +62,17 @@ export default {
      * enforced by the Cloud Function itself) and returns the full result so
      * the view can render immediately without a second read.
      */
-    async runFocusGroupAnalysis({ commit }, { studyId, answersDocId, sessionId }) {
+    async runFocusGroupAnalysis(
+      { commit },
+      { studyId, answersDocId, sessionId },
+    ) {
       if (!studyId || !answersDocId || !sessionId) return null
       try {
-        const response = await FirebaseFunctionsController.callHttpsCallableFunction(
-          'runFocusGroupAnalysis',
-          { studyId, answersDocId, sessionId },
-        )
+        const response =
+          await FirebaseFunctionsController.callHttpsCallableFunction(
+            'runFocusGroupAnalysis',
+            { studyId, answersDocId, sessionId },
+          )
         return response.data
       } catch (err) {
         commit('SET_TOAST', {
@@ -79,16 +83,27 @@ export default {
       }
     },
 
+    async runFocusGroupSentiment(_, { studyId, answersDocId, sessionId }) {
+      if (!studyId || !answersDocId || !sessionId) return null
+      const response =
+        await FirebaseFunctionsController.callHttpsCallableFunction(
+          'runFocusGroupSentiment',
+          { studyId, answersDocId, sessionId },
+        )
+      return response?.data ?? response
+    },
+
     async synthesizeFocusGroupAnalysis(
       { commit },
       { studyId, answersDocId, sessionId },
     ) {
       if (!studyId || !answersDocId || !sessionId) return null
       try {
-        const response = await FirebaseFunctionsController.callHttpsCallableFunction(
-          'synthesizeFocusGroupAnalysis',
-          { studyId, answersDocId, sessionId },
-        )
+        const response =
+          await FirebaseFunctionsController.callHttpsCallableFunction(
+            'synthesizeFocusGroupAnalysis',
+            { studyId, answersDocId, sessionId },
+          )
         return response.data
       } catch (err) {
         commit('SET_TOAST', {
@@ -100,9 +115,16 @@ export default {
     },
 
     /** Persist only the generated synthesis text/metadata, never credentials. */
-    async saveFocusGroupDeepAnalysis(_, { answersDocId, sessionId, deepAnalysis }) {
+    async saveFocusGroupDeepAnalysis(
+      _,
+      { answersDocId, sessionId, deepAnalysis },
+    ) {
       if (!answersDocId || !sessionId) return
-      await focusGroupController.saveDeepAnalysis(answersDocId, sessionId, deepAnalysis)
+      await focusGroupController.saveDeepAnalysis(
+        answersDocId,
+        sessionId,
+        deepAnalysis,
+      )
     },
 
     /**
